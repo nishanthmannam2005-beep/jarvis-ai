@@ -12,8 +12,9 @@ import requests
 import sqlite3
 import shutil
 import uuid
-
-
+client = OpenAI(
+    api_key=os.environ.get("OPENAI_API_KEY")
+)
 # ==================================
 # APP SETUP
 # ==================================
