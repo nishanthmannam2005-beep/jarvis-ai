@@ -831,67 +831,30 @@ def assistant_chat(request: ChatRequest):
     )
 
     def generate_response():
-
         try:
-            with requests.post(
-                "http://127.0.0.1:11434/api/chat",
-                json={
-                    "model": "llama3.2:1b",
-                    "messages": [
-                        {
-                            "role": "system",
-                            "content": system_message
-                        },
-                        {
-                            "role": "user",
-                            "content": user_message
-                        }
-                    ],
-                    "stream": True
-                },
-                stream=True,
-                timeout=(10, 180)
-            ) as response:
+            response = client.responses.create(
+                model="gpt-6-luna",
+                instructions=system_message,
+                input=user_message,
+                max_output_tokens=1500
+            )
 
-                response.raise_for_status()
+            answer = response.output_text
 
-                for line in response.iter_lines():
-
-                    if not line:
-                        continue
-
-                    result = json.loads(line)
-
-                    token = result.get(
-                        "message", {}
-                    ).get("content", "")
-
-                    if token:
-                        yield (
-                            "data: "
-                            + json.dumps({"token": token})
-                            + "\n\n"
-                        )
-
-                    if result.get("done"):
-                        break
+            if answer:
+                yield (
+                    "data: "
+                    + json.dumps({"token": answer})
+                    + "\n\n"
+                )
 
             yield "data: [DONE]\n\n"
-
-        except requests.exceptions.RequestException:
-            yield (
-                "data: "
-                + json.dumps({
-                    "error": "Cannot connect to Ollama. Check that Ollama is running."
-                })
-                + "\n\n"
-            )
 
         except Exception:
             yield (
                 "data: "
                 + json.dumps({
-                    "error": "Something went wrong while generating the response."
+                    "error": "OpenAI request failed. Check your API key, billing and model access."
                 })
                 + "\n\n"
             )
@@ -900,6 +863,11 @@ def assistant_chat(request: ChatRequest):
         generate_response(),
         media_type="text/event-stream",
         headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no"
+        }
+    )
+
             "Cache-Control": "no-cache",
             "X-Accel-Buffering": "no"
         }
