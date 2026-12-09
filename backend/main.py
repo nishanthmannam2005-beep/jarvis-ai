@@ -1,3 +1,5 @@
+import os
+from openai import OpenAI
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.responses import StreamingResponse
 import json
