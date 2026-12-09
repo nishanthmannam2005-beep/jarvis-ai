@@ -160,17 +160,16 @@ def generate_ai_response(system_message, user_message, max_tokens=1000):
             )
 
         yield "data: [DONE]\n\n"
+except Exception as error:
+    print(f"OPENAI ERROR: {type(error).__name__}: {error}")
 
-    except Exception:
-        yield (
-            "data: "
-            + json.dumps({
-                "error": "OpenAI request failed. Check API key, billing and model access."
-            })
-            + "\n\n"
-        )
-
-
+    yield (
+        "data: "
+        + json.dumps({
+            "error": "OpenAI request failed. Check Render logs."
+        })
+        + "\n\n"
+    )
 # ==================================
 # AI CHAT WITH MEMORY
 # ==================================
