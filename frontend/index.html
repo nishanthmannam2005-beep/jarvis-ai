@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS AI | Executive Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+            <div>
+                <h2>JARVIS AI</h2>
+                <p>EXECUTIVE ASSISTANT</p>
+            </div>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav>
+            <a href="#dashboard" class="active"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="#chat"><i class="fa-solid fa-robot"></i> AI Assistant</a>
+            <a href="#tasks"><i class="fa-solid fa-list-check"></i> My Tasks</a>
+            <a href="#documents"><i class="fa-solid fa-folder-open"></i> Documents</a>
+            <a href="#memory"><i class="fa-solid fa-brain"></i> AI Memory</a>
+            <a href="#analytics"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Your AI Workspace</h3>
+            <p>Your intelligent assistant is ready to help you manage your day.</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-heading">Dashboard</h1>
+                <p>Your personal intelligent workspace</p>
+            </div>
+            <div class="status-pill">
+                <i class="fa-solid fa-circle"></i> AI Workspace
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">YOUR PERSONAL AI WORKSPACE</span>
+                    <h2>Welcome back! 👋</h2>
+                    <p>Let's make today productive with Nova AI.</p>
+                </div>
+                <div class="welcome-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+            </div>
+
+            <div class="dashboard-cards">
+
+                <div class="dashboard-card">
+                    <div class="stat-icon purple"><i class="fa-solid fa-list-check"></i></div>
+                    <p>Total Tasks</p>
+                    <h1 id="total-tasks">0</h1>
+                    <span>Tasks in your workspace</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                    <p>Completed Tasks</p>
+                    <h1 id="dashboard-completed">0</h1>
+                    <span>Successfully completed</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="stat-icon blue"><i class="fa-solid fa-folder-open"></i></div>
+                    <p>Documents</p>
+                    <h1 id="total-documents">0</h1>
+                    <span>Files in your library</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="stat-icon orange"><i class="fa-solid fa-brain"></i></div>
+                    <p>AI Memories</p>
+                    <h1 id="memory-count">0</h1>
+                    <span>Saved information</span>
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>What would you like to do today?</p>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <button onclick="document.querySelector('a[href=\'#chat\']').click()">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>Chat with Nova</span>
+                    <small>Ask your AI assistant</small>
+                </button>
+
+                <button onclick="document.querySelector('a[href=\'#tasks\']').click()">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add New Task</span>
+                    <small>Organize your work</small>
+                </button>
+
+                <button onclick="document.querySelector('a[href=\'#documents\']').click()">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Upload Document</span>
+                    <small>Add your files</small>
+                </button>
+
+                <button onclick="document.querySelector('a[href=\'#memory\']').click()">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>Save Memory</span>
+                    <small>Remember something</small>
+                </button>
+            </div>
+
+            <div class="dashboard-bottom">
+
+                <div class="dashboard-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Productivity Overview</h2>
+                            <p>Your task completion progress</p>
+                        </div>
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+
+                    <div class="progress-info">
+                        <span>Completion Rate</span>
+                        <strong id="dashboard-progress-text">0%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="dashboard-progress-bar" class="progress-fill"></div>
+                    </div>
+
+                    <p class="progress-caption" id="dashboard-progress-caption">
+                        Start completing tasks to track your productivity.
+                    </p>
+                </div>
+
+                <div class="dashboard-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Nova AI Status</h2>
+                            <p>Your intelligent assistant</p>
+                        </div>
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+
+                    <div class="ai-status">
+                        <div class="ai-status-icon"><i class="fa-solid fa-brain"></i></div>
+                        <div>
+                            <h3>Nova is ready</h3>
+                            <p>Personal AI Executive Assistant</p>
+                        </div>
+                    </div>
+
+                    <div class="ai-features">
+                        <p><i class="fa-solid fa-check-circle"></i> Task management</p>
+                        <p><i class="fa-solid fa-check-circle"></i> Document understanding</p>
+                        <p><i class="fa-solid fa-check-circle"></i> Long-term memory</p>
+                        <p><i class="fa-solid fa-check-circle"></i> AI conversations</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-panel recent-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Recent Tasks</h2>
+                        <p>Your latest workspace activities</p>
+                    </div>
+                    <button onclick="document.querySelector('a[href=\'#tasks\']').click()">
+                        View All <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div id="dashboard-recent-tasks">
+                    <p>No tasks yet. Add your first task to get started!</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- AI ASSISTANT -->
+        <section id="chat" class="page hidden">
+            <h1>AI Assistant</h1>
+            <p>Talk to your personal AI executive assistant.</p>
+
+            <div id="chat-messages">
+                <div class="welcome-card">
+                    <h2><i class="fa-solid fa-robot"></i> Hello! I'm JARVIS.</h2>
+                    <p>Ask me about your tasks, documents, memories or productivity.</p>
+                </div>
+            </div>
+
+            <form id="chat-form">
+                <input type="text" id="chat-input" placeholder="Ask Nova anything..." autocomplete="off" required>
+                <button type="submit"><i class="fa-solid fa-paper-plane"></i> Send</button>
+            </form>
+        </section>
+
+        <!-- TASKS -->
+        <section id="tasks" class="page hidden">
+            <h1>My Tasks</h1>
+            <p>Organize and manage your daily activities.</p>
+
+            <div class="welcome-card">
+                <h2>Stay productive 🚀</h2>
+                <p>Add your tasks and keep track of your progress.</p>
+            </div>
+
+            <form id="task-form">
+                <input type="text" id="task-input" placeholder="Enter a new task..." required>
+                <button type="submit"><i class="fa-solid fa-plus"></i> Add Task</button>
+            </form>
+
+            <div id="task-list"></div>
+        </section>
+
+        <!-- DOCUMENTS -->
+        <section id="documents" class="page hidden">
+            <h1>Documents</h1>
+            <p>Upload and manage your personal documents.</p>
+
+            <div class="welcome-card">
+                <h2><i class="fa-solid fa-cloud-arrow-up"></i> Your knowledge library</h2>
+                <p>Upload PDF, DOCX or TXT files for your AI assistant to understand.</p>
+            </div>
+
+            <form id="document-form">
+                <input type="file" id="document-file" accept=".pdf,.docx,.txt" required>
+                <button type="submit"><i class="fa-solid fa-upload"></i> Upload Document</button>
+            </form>
+
+            <div id="document-list"></div>
+        </section>
+
+        <!-- AI MEMORY -->
+        <section id="memory" class="page hidden">
+            <h1>AI Memory</h1>
+            <p>Save important information for Nova to use in future conversations.</p>
+
+            <div class="welcome-card">
+                <h2><i class="fa-solid fa-brain"></i> Nova's Memory</h2>
+                <p>Store useful information, preferences and notes in your personal memory library.</p>
+            </div>
+
+            <form id="memory-form">
+                <input type="text" id="memory-title" placeholder="Memory title" required>
+
+                <select id="memory-category">
+                    <option value="General">General</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Education">Education</option>
+                    <option value="Preferences">Preferences</option>
+                </select>
+
+                <textarea id="memory-content" placeholder="Enter the information you want Nova to remember..." required></textarea>
+
+                <button type="submit"><i class="fa-solid fa-floppy-disk"></i> Save Memory</button>
+            </form>
+
+            <div id="memory-list"></div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics" class="page hidden">
+            <h1>Analytics</h1>
+            <p>Understand your productivity and workspace activity.</p>
+
+            <div class="dashboard-cards">
+                <div class="dashboard-card">
+                    <h3>Total Tasks</h3>
+                    <h1 id="analytics-total-tasks">0</h1>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Completed Tasks</h3>
+                    <h1 id="analytics-completed-tasks">0</h1>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Pending Tasks</h3>
+                    <h1 id="analytics-pending-tasks">0</h1>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Documents</h3>
+                    <h1 id="analytics-total-documents">0</h1>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>AI Memories</h3>
+                    <h1 id="analytics-total-memories">0</h1>
+                </div>
+            </div>
+
+            <div class="dashboard-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Task Priority Distribution</h2>
+                        <p>Overview of your task priorities</p>
+                    </div>
+                    <i class="fa-solid fa-chart-column"></i>
+                </div>
+                <div id="priority-chart"></div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
