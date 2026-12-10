@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.responses import StreamingResponse
 import json
@@ -6,10 +7,41 @@ from pydantic import BaseModel
 from pathlib import Path
 from docx import Document
 from pypdf import PdfReader
-import requests
+from openai import OpenAI
 import sqlite3
 import shutil
 import uuid
+
+
+
+
+def generate_ai_response(system_message, user_message, max_tokens=1000):
+    """Generate an SSE response using the OpenAI Responses API."""
+    try:
+        api_key = os.environ.get("OPENAI_API_KEY")
+        if not api_key:
+            raise RuntimeError("OPENAI_API_KEY is not set in the deployment environment.")
+
+        client = OpenAI(api_key=api_key)
+        response = client.responses.create(
+            model="gpt-4o-mini",
+            instructions=system_message,
+            input=user_message,
+            max_output_tokens=max_tokens
+        )
+
+        answer = response.output_text or ""
+        if answer:
+            yield "data: " + json.dumps({"token": answer}) + "\n\n"
+        yield "data: [DONE]\n\n"
+
+    except Exception as error:
+        print(f"OPENAI ERROR: {type(error).__name__}: {error}")
+        yield (
+            "data: "
+            + json.dumps({"error": "OpenAI request failed. Check Render logs and OPENAI_API_KEY."})
+            + "\n\n"
+        )
 
 
 # ==================================
@@ -25,7 +57,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://127.0.0.1:5500",
-        "http://localhost:5500"
+        "http://localhost:5500",
         "https://personal-ai-executive-assistant.netlify.app"
     ],
     allow_credentials=True,
@@ -173,77 +205,8 @@ def chat(request: ChatRequest):
         + memory_context
     )
 
-    def generate_response():
-
-        try:
-
-            with requests.post(
-                "http://127.0.0.1:11434/api/chat",
-                json={
-                    "model": "llama3.2:1b",
-                    "messages": [
-                        {
-                            "role": "system",
-                            "content": system_message
-                        },
-                        {
-                            "role": "user",
-                            "content": user_message
-                        }
-                    ],
-                    "stream": True
-                },
-                stream=True,
-                timeout=(10, 120)
-            ) as response:
-
-                response.raise_for_status()
-
-                for line in response.iter_lines():
-
-                    if not line:
-                        continue
-
-                    result = json.loads(line)
-
-                    token = result.get(
-                        "message", {}
-                    ).get("content", "")
-
-                    if token:
-                        yield (
-                            "data: "
-                            + json.dumps({"token": token})
-                            + "\n\n"
-                        )
-
-                    if result.get("done"):
-                        break
-
-            yield "data: [DONE]\n\n"
-
-        except requests.exceptions.RequestException:
-
-            yield (
-                "data: "
-                + json.dumps({
-                    "error": "Cannot connect to Ollama. Check that Ollama is running."
-                })
-                + "\n\n"
-            )
-
-        except Exception:
-
-            yield (
-                "data: "
-                + json.dumps({
-                    "error": "Something went wrong while generating the response."
-                })
-                + "\n\n"
-            )
-
     return StreamingResponse(
-        generate_response(),
+        generate_ai_response(system_message, user_message, 1000),
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",
@@ -740,74 +703,8 @@ def assistant_chat(request: ChatRequest):
         + json.dumps(database_context, ensure_ascii=False, default=str)
     )
 
-    def generate_response():
-
-        try:
-            with requests.post(
-                "http://127.0.0.1:11434/api/chat",
-                json={
-                    "model": "llama3.2:1b",
-                    "messages": [
-                        {
-                            "role": "system",
-                            "content": system_message
-                        },
-                        {
-                            "role": "user",
-                            "content": user_message
-                        }
-                    ],
-                    "stream": True
-                },
-                stream=True,
-                timeout=(10, 180)
-            ) as response:
-
-                response.raise_for_status()
-
-                for line in response.iter_lines():
-
-                    if not line:
-                        continue
-
-                    result = json.loads(line)
-
-                    token = result.get(
-                        "message", {}
-                    ).get("content", "")
-
-                    if token:
-                        yield (
-                            "data: "
-                            + json.dumps({"token": token})
-                            + "\n\n"
-                        )
-
-                    if result.get("done"):
-                        break
-
-            yield "data: [DONE]\n\n"
-
-        except requests.exceptions.RequestException:
-            yield (
-                "data: "
-                + json.dumps({
-                    "error": "Cannot connect to Ollama. Check that Ollama is running."
-                })
-                + "\n\n"
-            )
-
-        except Exception:
-            yield (
-                "data: "
-                + json.dumps({
-                    "error": "Something went wrong while generating the response."
-                })
-                + "\n\n"
-            )
-
     return StreamingResponse(
-        generate_response(),
+        generate_ai_response(system_message, user_message, 1500),
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",
